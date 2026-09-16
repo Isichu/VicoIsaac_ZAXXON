@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -5,21 +6,21 @@ public class PlayerManager : MonoBehaviour
 {
     bool isAlive;
     public float speed;
-    [SerializeField] float desplSpeed; 
+    [SerializeField] float desplSpeed;
 
-
+   
     float moveX;
     float moveY;
-    InputAction myinputActions;
+    MyinputActions myinputActions;
 
-
-
-    private void Awake()    
+    float posx;
+    float mylimit ;
+    private void Awake()
     {
 
-        myinputActions = new InputAction();
+        myinputActions = new MyinputActions();
 
-        
+
         myinputActions.Player.Fire.started += _ => Fire();
 
         myinputActions.Player.MoveX.performed += ctx => moveX = ctx.ReadValue<float>();
@@ -35,15 +36,17 @@ public class PlayerManager : MonoBehaviour
         transform.Translate(Vector3.right * desplSpeed * moveX * Time.deltaTime);
         transform.Translate(Vector3.up * desplSpeed * moveY * Time.deltaTime);
 
+        posx = transform.position.x;
+
     }
 
 
     void Fire()
     {
-       
+
     }
 
-    
+
     private void OnEnable()
     {
         myinputActions.Enable();
@@ -53,7 +56,24 @@ public class PlayerManager : MonoBehaviour
     {
         myinputActions.Disable();
     }
-
+    bool CheckPosition(float limitX) 
+    {
+        bool inLimit;
+        if (posx>mylimit&&moveX>0)
+        {
+            inLimit = false;
+        }
+        else if (posx<-mylimit&&moveX<0)
+        {
+            inLimit = false;
+        }
+        else
+        {
+            inLimit = true;
+        }
+        return inLimit;
+    }
+    
 
 
 
