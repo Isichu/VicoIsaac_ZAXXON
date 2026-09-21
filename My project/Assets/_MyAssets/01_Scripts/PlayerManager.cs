@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 public class PlayerManager : MonoBehaviour
 {
     bool isAlive;
-    public float speed;
     [SerializeField] float desplSpeed;
 
    
