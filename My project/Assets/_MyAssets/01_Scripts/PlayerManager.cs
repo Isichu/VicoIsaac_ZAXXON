@@ -7,25 +7,25 @@ using UnityEngine.InputSystem;
 public class PlayerManager : MonoBehaviour
 {
     bool isAlive;
-
+    //Rotación
     float rotation;
     float rotSpeed = 5f;
-    
+    //Movimiento
     float moveX;
     float moveY;
-    
+    //Vlocidad desplazamiento
     [SerializeField] float desplSpeed;
     public float EnemSpeed;
     float speed;
-    
-    MyinputActions myinputActions;
-
+    //Limites
     float posx;
     float mylimit;
+    MyinputActions myinputActions;
+
 
     //Rotación suavizada
     float maxRotationZ = 45f;
-    float maxRotationX = 5f;
+    float maxRotationX = 15f;
     Vector3 currentRot;
     Vector3 velocity = Vector3.zero; //Velocidad de rotación autoreferenciada
     [SerializeField] float smoothTime = 0.3f;
@@ -41,7 +41,7 @@ public class PlayerManager : MonoBehaviour
         myinputActions.Player.MoveY.canceled += _ => moveY = 0f;
         myinputActions.Player.Rotation.performed += ctx => rotation = ctx.ReadValue<float>();
         myinputActions.Player.Rotation.canceled += _ => rotation = 0f;
-        EnemSpeed = 50f;
+        EnemSpeed = 30f;
     }
     void MovePlayer()
     {
@@ -54,14 +54,13 @@ public class PlayerManager : MonoBehaviour
     {
         MovePlayer();
         RotatePlayer();
-
+        CheckPosition();
         posx = transform.position.x;
 
     }
 
     void RotatePlayer()
     {
-        transform.Rotate(Vector3.forward * rotation * rotSpeed * Time.deltaTime * -180f);
         Vector3 vectorRotZ = Vector3.forward * -maxRotationZ * moveX;
         Vector3 vectorRotX = Vector3.right * -maxRotationX * moveY;
         Vector3 vectorRot = vectorRotX + vectorRotZ;
@@ -70,12 +69,11 @@ public class PlayerManager : MonoBehaviour
     }
     void Fire()
     {
-        if (isAlive)
-        {
+               
 
-            print("pium pium");
+     print("pium pium");
 
-        }
+        
     }
 
 
@@ -88,7 +86,7 @@ public class PlayerManager : MonoBehaviour
     {
         myinputActions.Disable();
     }
-    bool CheckPosition(float limitX) 
+    bool CheckPosition() 
     {
         bool inLimit;
         if (posx>mylimit&&moveX>0)
@@ -106,10 +104,5 @@ public class PlayerManager : MonoBehaviour
         return inLimit;
     }
     
-
-
-
-
-
 
 }
