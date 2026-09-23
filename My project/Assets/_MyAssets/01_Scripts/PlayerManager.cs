@@ -9,7 +9,6 @@ public class PlayerManager : MonoBehaviour
     bool isAlive;
     //Rotación
     float rotation;
-    float rotSpeed = 5f;
     //Movimiento
     float moveX;
     float moveY;
@@ -18,8 +17,10 @@ public class PlayerManager : MonoBehaviour
     public float EnemSpeed;
     float speed;
     //Limites
-    float posx;
-    float mylimit;
+    float posX;
+    float posY;
+    [SerializeField] float limitX;
+    [SerializeField] float limitY;
     MyinputActions myinputActions;
 
 
@@ -39,8 +40,6 @@ public class PlayerManager : MonoBehaviour
         myinputActions.Player.MoveY.performed += ctx => moveY = ctx.ReadValue<float>();
         myinputActions.Player.MoveX.canceled += _ => moveX = 0f;
         myinputActions.Player.MoveY.canceled += _ => moveY = 0f;
-        myinputActions.Player.Rotation.performed += ctx => rotation = ctx.ReadValue<float>();
-        myinputActions.Player.Rotation.canceled += _ => rotation = 0f;
         EnemSpeed = 30f;
     }
     void MovePlayer()
@@ -54,8 +53,10 @@ public class PlayerManager : MonoBehaviour
     {
         MovePlayer();
         RotatePlayer();
-        CheckPosition();
-        posx = transform.position.x;
+        CheckPositionX(limitX);
+        CheckPositionY(limitY);
+        posX = transform.position.x;
+        posY = transform.position.y;
 
     }
 
@@ -86,23 +87,40 @@ public class PlayerManager : MonoBehaviour
     {
         myinputActions.Disable();
     }
-    bool CheckPosition() 
+    bool CheckPositionX(float limitX) 
     {
-        bool inLimit;
-        if (posx>mylimit&&moveX>0)
+        bool inLimitX;
+        if (posX>limitX&&moveX>0)
         {
-            inLimit = false;
+            inLimitX = false;
         }
-        else if (posx<-mylimit&&moveX<0)
+        else if (posX<-limitX&&moveX<0)
         {
-            inLimit = false;
+            inLimitX = false;
         }
         else
         {
-            inLimit = true;
+            inLimitX = true;
         }
-        return inLimit;
+        return inLimitX;
     }
-    
+    bool CheckPositionY(float limitY)
+    {
+        bool inLimitY;
+        if (posY > limitY && moveY > 0)
+        {
+            inLimitY = false;
+        }
+        else if (posY < -limitY && moveY < 0)
+        {
+            inLimitY = false;
+        }
+        else
+        {
+            inLimitY = true;
+        }
+        return inLimitY;
+    }
+
 
 }
