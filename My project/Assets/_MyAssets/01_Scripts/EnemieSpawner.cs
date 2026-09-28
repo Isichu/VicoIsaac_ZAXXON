@@ -3,17 +3,17 @@ using UnityEngine;
 
 public class EnemieSpawner : MonoBehaviour
 {
-    [SerializeField] GameObject enemy;
+    [SerializeField] GameObject[] enemies;
     [SerializeField] float interval = 1f;
     //limites 
     float limitX = 20f;
-    float limitDown = -10f;
+    float limitDown = 10f;
     float limitUp = 10f;
     float firstEnemyDistance;
-
+    
     //int enemies
     [SerializeField] float distanceBetweenEnemies;
-    [SerializeField] int waves= 7;
+    [SerializeField] float waves;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -30,7 +30,7 @@ public class EnemieSpawner : MonoBehaviour
             for (int n=0; n < waves;  n++) 
             {
 
-                Spawn();
+                Spawn(0);
             }
 
             yield return new WaitForSeconds(interval);
@@ -42,9 +42,10 @@ public class EnemieSpawner : MonoBehaviour
     {
         float randomX = Random.Range(-limitX, limitX);
         float randomY = Random.Range(limitDown, limitUp);
-        Vector3 despl = new Vector3(Random.Range(0, 15), Random.Range(0, 10), Random.Range(0, 20));
+        Vector3 despl = new Vector3 (randomX, randomY, distanceZ);
         Vector3 instPost = transform.position + despl;
-        Instantiate(enemy, instPost, Quaternion.identity);
+        int r = Random.Range(0, enemies.Length);
+        Instantiate(enemies[r], instPost, Quaternion.identity);
 
     }
     void IntEnemies()
