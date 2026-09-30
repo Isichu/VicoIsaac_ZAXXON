@@ -1012,7 +1012,7 @@ Transform:
   m_GameObject: {fileID: 1838255035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.26233, y: -0.6999998, z: 0.29437}
+  m_LocalPosition: {x: -0.26233, y: -10, z: 0.29437}
   m_LocalScale: {x: 2.4889565, y: 1.3764828, z: 41.028313}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1034,7 +1034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1925657894
 Transform:
   m_ObjectHideFlags: 0
@@ -1044,7 +1044,7 @@ Transform:
   m_GameObject: {fileID: 1925657893}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 27}
+  m_LocalPosition: {x: 0, y: 0, z: 500}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1062,10 +1062,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 622e5095511d0e64bb953e8f119a89f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemieSpawner
-  enemies: []
-  interval: 1
-  distanceBetweenEnemies: 3.01
-  waves: 7
+  enemies:
+  - {fileID: 1428574312369232591, guid: a8733afd76b4dbd40b5ed55edbb2f851, type: 3}
+  interval: 2
+  distanceBetweenEnemies: 1
+  waves: 5
+  playerManager: {fileID: 1938133687}
 --- !u!1 &1938133685
 GameObject:
   m_ObjectHideFlags: 0
@@ -1092,7 +1094,7 @@ Transform:
   m_GameObject: {fileID: 1938133685}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: -0, z: 0}
+  m_LocalPosition: {x: 0, y: 5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1113,8 +1115,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   desplSpeed: 8
   EnemSpeed: 0
-  limitX: 0
-  limitY: 0
+  limitX: 10
+  limitY: 10
   smoothTime: 0.3
 --- !u!1 &1959191531
 GameObject:

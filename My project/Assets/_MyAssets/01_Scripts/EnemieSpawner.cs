@@ -7,7 +7,7 @@ public class EnemieSpawner : MonoBehaviour
     [SerializeField] float interval = 1f;
     //limites 
     float limitX = 10f;
-    float limitDown = 0f;
+    float limitDown = -10f;
     float limitUp = 10f;
     float firstEnemyDistance;
     
