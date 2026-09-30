@@ -1034,7 +1034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1925657894
 Transform:
   m_ObjectHideFlags: 0
@@ -1062,8 +1062,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 622e5095511d0e64bb953e8f119a89f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemieSpawner
-  enemy: {fileID: 1428574312369232591, guid: a8733afd76b4dbd40b5ed55edbb2f851, type: 3}
+  enemies: []
   interval: 1
+  distanceBetweenEnemies: 3.01
+  waves: 7
 --- !u!1 &1938133685
 GameObject:
   m_ObjectHideFlags: 0

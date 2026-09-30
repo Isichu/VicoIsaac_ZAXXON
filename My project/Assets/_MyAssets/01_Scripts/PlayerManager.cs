@@ -7,23 +7,21 @@ using UnityEngine.InputSystem;
 public class PlayerManager : MonoBehaviour
 {
     bool isAlive;
-    //Rotación
-    float rotation;
     //Movimiento
     float moveX;
     float moveY;
-    //Vlocidad desplazamiento
+    //Velocidad desplazamiento
     [SerializeField] float desplSpeed;
     public float EnemSpeed;
     float speed;
     //Limites
-    float posX;
-    float posY;
+    
+    
     [SerializeField] float limitX;
     [SerializeField] float limitY;
     MyinputActions myinputActions;
 
-
+   
     //Rotación suavizada
     float maxRotationZ = 45f;
     float maxRotationX = 15f;
@@ -35,7 +33,6 @@ public class PlayerManager : MonoBehaviour
     {
         RotatePlayer();
         myinputActions = new MyinputActions();
-        myinputActions.Player.Fire.started += _ => Fire();
         myinputActions.Player.MoveX.performed += ctx => moveX = ctx.ReadValue<float>();
         myinputActions.Player.MoveY.performed += ctx => moveY = ctx.ReadValue<float>();
         myinputActions.Player.MoveX.canceled += _ => moveX = 0f;
@@ -46,18 +43,16 @@ public class PlayerManager : MonoBehaviour
     {
         transform.Translate(Vector3.right * desplSpeed * moveX * Time.deltaTime, Space.World);
         transform.Translate(Vector3.up * desplSpeed * moveY * Time.deltaTime, Space.World);
-        
-        
+        float x = Mathf.Clamp(transform.position.x, -limitX, limitX);
+        float y = Mathf.Clamp(transform.position.y, -limitY, limitY);
+
+        transform.position = new Vector3( x,y,transform.position.z);
     }
     private void Update()
     {
         MovePlayer();
         RotatePlayer();
-        CheckPositionX(limitX);
-        CheckPositionY(limitY);
-        posX = transform.position.x;
-        posY = transform.position.y;
-
+              
     }
 
     void RotatePlayer()
@@ -68,15 +63,6 @@ public class PlayerManager : MonoBehaviour
         currentRot = Vector3.SmoothDamp(currentRot, vectorRot, ref velocity, smoothTime);
         transform.eulerAngles = currentRot;
     }
-    void Fire()
-    {
-               
-
-     print("pium pium");
-
-        
-    }
-
 
     private void OnEnable()
     {
@@ -87,40 +73,7 @@ public class PlayerManager : MonoBehaviour
     {
         myinputActions.Disable();
     }
-    bool CheckPositionX(float limitX) 
-    {
-        bool inLimitX;
-        if (posX>limitX&&moveX>0)
-        {
-            inLimitX = false;
-        }
-        else if (posX<-limitX&&moveX<0)
-        {
-            inLimitX = false;
-        }
-        else
-        {
-            inLimitX = true;
-        }
-        return inLimitX;
-    }
-    bool CheckPositionY(float limitY)
-    {
-        bool inLimitY;
-        if (posY > limitY && moveY > 0)
-        {
-            inLimitY = false;
-        }
-        else if (posY < -limitY && moveY < 0)
-        {
-            inLimitY = false;
-        }
-        else
-        {
-            inLimitY = true;
-        }
-        return inLimitY;
-    }
+
 
 
 }

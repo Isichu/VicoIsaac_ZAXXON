@@ -6,8 +6,8 @@ public class EnemieSpawner : MonoBehaviour
     [SerializeField] GameObject[] enemies;
     [SerializeField] float interval = 1f;
     //limites 
-    float limitX = 20f;
-    float limitDown = 10f;
+    float limitX = 10f;
+    float limitDown = 0f;
     float limitUp = 10f;
     float firstEnemyDistance;
     
@@ -15,11 +15,42 @@ public class EnemieSpawner : MonoBehaviour
     [SerializeField] float distanceBetweenEnemies;
     [SerializeField] float waves;
 
+    [SerializeField] PlayerManager playerManager;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartCoroutine("SpawnEnemy");
         IntEnemies();
+        distanceBetweenEnemies = 20f;
+        firstEnemyDistance = 200f;
+    }
+    void Spawn(float distanceZ)
+    {
+        float randomX = Random.Range(-limitX, limitX);
+        float randomY = Random.Range(limitDown, limitUp);
+        Vector3 despl = new Vector3 (randomX, randomY, distanceZ);
+        Vector3 instPost = transform.position + despl;
+        int r = Random.Range(0, enemies.Length);
+        Instantiate(enemies[r], instPost, Quaternion.identity);
+
+    }
+    void IntEnemies()
+    {
+        float distanceTofill = transform.position.z - firstEnemyDistance;
+        float numeroenemigos = distanceTofill / distanceBetweenEnemies;
+        int ciclos = Mathf.FloorToInt(numeroenemigos);
+        
+        for (int i = 0; i < ciclos; i++) 
+        { 
+        
+         Spawn(-distanceTofill);
+         distanceTofill -= distanceBetweenEnemies;
+        
+        
+        }
+        
+        
         
     }
     IEnumerator SpawnEnemy()
@@ -32,39 +63,11 @@ public class EnemieSpawner : MonoBehaviour
 
                 Spawn(0);
             }
-
+            interval = distanceBetweenEnemies / playerManager.EnemSpeed;
             yield return new WaitForSeconds(interval);
 
         }
 
-    }
-    void Spawn(float distanceZ = 0)
-    {
-        float randomX = Random.Range(-limitX, limitX);
-        float randomY = Random.Range(limitDown, limitUp);
-        Vector3 despl = new Vector3 (randomX, randomY, distanceZ);
-        Vector3 instPost = transform.position + despl;
-        int r = Random.Range(0, enemies.Length);
-        Instantiate(enemies[r], instPost, Quaternion.identity);
-
-    }
-    void IntEnemies()
-    {
-        float firstEnemy = transform.position.z - firstEnemyDistance;
-        float n = firstEnemy / distanceBetweenEnemies;
-        int ciclos = Mathf.FloorToInt(n);
-        
-        for (int i = 0; i < ciclos; i++) 
-        { 
-        
-         Spawn(-firstEnemy);
-         firstEnemy -= distanceBetweenEnemies;
-        
-        
-        }
-        
-        
-        
     }
     
 }
