@@ -4,7 +4,7 @@ public class EnemiesManager : MonoBehaviour
 {
     float speed;
     [SerializeField] PlayerManager playerManager;
-    float destroyZ = -10f;
+    float destroyZ = -20f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

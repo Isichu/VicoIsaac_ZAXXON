@@ -17,13 +17,17 @@ public class EnemieSpawner : MonoBehaviour
 
     [SerializeField] PlayerManager playerManager;
 
+    private void Awake()
+    {
+        distanceBetweenEnemies = 1f;
+        firstEnemyDistance = 200;
+        
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         StartCoroutine("SpawnEnemy");
         IntEnemies();
-        distanceBetweenEnemies = 20f;
-        firstEnemyDistance = 200f;
     }
     void Spawn(float distanceZ)
     {

@@ -37,7 +37,7 @@ public class PlayerManager : MonoBehaviour
         myinputActions.Player.MoveY.performed += ctx => moveY = ctx.ReadValue<float>();
         myinputActions.Player.MoveX.canceled += _ => moveX = 0f;
         myinputActions.Player.MoveY.canceled += _ => moveY = 0f;
-        EnemSpeed = 30f;
+        EnemSpeed = 60f;
     }
     void MovePlayer()
     {
