@@ -3,7 +3,7 @@ using UnityEngine;
 public class CameraManger : MonoBehaviour
 {
     [SerializeField] Transform playerTransform;
-    public float verticaloffset = 3f;
+    public float verticaloffset = 0f;
     public float distance = -15f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
