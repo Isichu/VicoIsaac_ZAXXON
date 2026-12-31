@@ -3,6 +3,8 @@ using Unity.Mathematics;
 using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
+using TMPro;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -29,9 +31,13 @@ public class PlayerManager : MonoBehaviour
     Vector3 velocity = Vector3.zero; //Velocidad de rotación autoreferenciada
     [SerializeField] float smoothTime = 0.3f;
 
-    //vidas
+    //vidas y score
     [SerializeField] int lives = 5;
     [SerializeField] GameObject gameOverPanel;
+
+    [SerializeField] Image lifeBar;
+    [SerializeField] TMP_Text scoreText;
+    float score;
 
     private void Awake()
     {
@@ -54,9 +60,11 @@ public class PlayerManager : MonoBehaviour
     }
     private void Update()
     {
+        if (!isAlive) return;
+        score += Time.deltaTime * 10f;
+        scoreText.text = "Puntos: " + Mathf.FloorToInt(score);
         MovePlayer();
         RotatePlayer();
-              
     }
 
     void RotatePlayer()
@@ -93,6 +101,7 @@ public class PlayerManager : MonoBehaviour
         Destroy(other.GetComponentInParent<EnemiesManager>().gameObject);
 
         lives--;
+        lifeBar.fillAmount = lives / 5f;
         Debug.Log("Vidas: " + lives);
 
         if (lives == 0)
