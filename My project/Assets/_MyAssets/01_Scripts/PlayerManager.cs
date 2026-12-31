@@ -1,6 +1,6 @@
 using System.Net.NetworkInformation;
 using Unity.Mathematics;
-using UnityEditor.ShaderGraph.Internal;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,6 +28,10 @@ public class PlayerManager : MonoBehaviour
     Vector3 currentRot;
     Vector3 velocity = Vector3.zero; //Velocidad de rotación autoreferenciada
     [SerializeField] float smoothTime = 0.3f;
+
+    //vidas
+    [SerializeField] int lives = 5;
+    [SerializeField] GameObject gameOverPanel;
 
     private void Awake()
     {
@@ -74,6 +78,35 @@ public class PlayerManager : MonoBehaviour
         myinputActions.Disable();
     }
 
+    void Start()
+    {
+        isAlive = true;
+        Time.timeScale = 1f;
+        gameOverPanel.SetActive(false);
+    }
 
+    void OnTriggerEnter(Collider other)
+    {
+        if (!isAlive || !other.CompareTag("Enemy")) return;
+
+        other.enabled = false; // evita contar dos veces el mismo choque
+        Destroy(other.GetComponentInParent<EnemiesManager>().gameObject);
+
+        lives--;
+        Debug.Log("Vidas: " + lives);
+
+        if (lives == 0)
+        {
+            isAlive = false;
+            gameOverPanel.SetActive(true);
+            Time.timeScale = 0f;
+        }
+    }
+
+    public void Restart()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
 
 }

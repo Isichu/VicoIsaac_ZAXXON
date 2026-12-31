@@ -19,7 +19,6 @@ public class EnemieSpawner : MonoBehaviour
 
     private void Awake()
     {
-        distanceBetweenEnemies = 1f;
         firstEnemyDistance = 200;
         
     }
